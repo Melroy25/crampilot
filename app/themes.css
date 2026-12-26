@@ -1,0 +1,64 @@
+/* Additional color themes: Reading (warm paper), Midnight (deep obsidian-indigo), Forest (calm deep pine). */
+
+.reading {
+  color-scheme: light;
+  --color-canvas: #f4eee1;
+  --color-surface: #fbf7ee;
+  --color-ink: #2a2118;
+  --color-ink-fg: #fbf7ee;
+  --shadow-soft: 0 1px 2px rgb(42 33 24 / 0.05), 0 8px 24px -12px rgb(42 33 24 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(42 33 24 / 0.06), 0 18px 40px -18px rgb(42 33 24 / 0.22);
+  --color-slate-50: #f3ecdd;
+  --color-slate-100: #ebe1ce;
+  --color-slate-200: #ddd0ba;
+  --color-slate-300: #c5b69d;
+  --color-slate-400: #8f806b;
+  --color-slate-500: #706250;
+  --color-slate-600: #564a3b;
+  --color-slate-700: #42372b;
+  --color-slate-800: #31281e;
+  --color-slate-900: #221b14;
+  --color-slate-950: #16110c;
+}
+
+.dark.midnight {
+  color-scheme: dark;
+  --color-canvas: #070a12;
+  --color-surface: #0e1424;
+  --color-ink: #eef2ff;
+  --color-ink-fg: #070a12;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.45), 0 8px 24px -12px rgb(0 0 0 / 0.75);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.5), 0 18px 40px -18px rgb(0 0 0 / 0.85);
+  --color-slate-50: #121a2e;
+  --color-slate-100: #17213a;
+  --color-slate-200: #222f52;
+  --color-slate-300: #324370;
+  --color-slate-400: #7688b3;
+  --color-slate-500: #93a3c9;
+  --color-slate-600: #b2bfe0;
+  --color-slate-700: #cfd8f0;
+  --color-slate-800: #e5ebfa;
+  --color-slate-900: #f3f6ff;
+  --color-slate-950: #ffffff;
+}
+
+.dark.forest {
+  color-scheme: dark;
+  --color-canvas: #091311;
+  --color-surface: #101e1b;
+  --color-ink: #e8f3ef;
+  --color-ink-fg: #091311;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px -12px rgb(0 0 0 / 0.65);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.45), 0 18px 40px -18px rgb(0 0 0 / 0.8);
+  --color-slate-50: #142622;
+  --color-slate-100: #1a302b;
+  --color-slate-200: #25403a;
+  --color-slate-300: #35574f;
+  --color-slate-400: #7ca399;
+  --color-slate-500: #98bbb2;
+  --color-slate-600: #b6d1ca;
+  --color-slate-700: #d1e5df;
+  --color-slate-800: #e6f2ee;
+  --color-slate-900: #f3faf7;
+  --color-slate-950: #ffffff;
+}

@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "./theme-dark.css";
+@import "./themes.css";
+
+/* Class-based dark mode (html.dark), set before paint by the script in app/layout.tsx. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: var(--font-inter), "Inter", "Segoe UI", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --color-ink: #0f172a;
+  --color-ink-fg: #ffffff;
+  --color-canvas: #f6f8fb;
+  --color-surface: #ffffff;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.04), 0 18px 40px -18px rgb(15 23 42 / 0.25);
+  --animate-fade-in: fade-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pop: pop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Text & section entrance: add .reveal, stagger with style={{ "--d": n }} (n × 70 ms). */
+.reveal-ready .reveal:not(.in) { opacity: 0; }
+.reveal-ready .reveal.in { animation: var(--animate-fade-up); animation-delay: calc(var(--d, 0) * 70ms); }
+/* Page transitions (app/template.tsx): opacity only, so fixed overlays keep working. */
+.page-in { animation: page-in 0.35s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+html, body { background: var(--color-canvas); color: var(--color-slate-900); }
+body { -webkit-font-smoothing: antialiased; transition: background-color 0.25s ease, color 0.25s ease; }
+html.theme-switching * { transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease !important; }
+
+::selection { background: var(--color-blue-200); }
+
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-slate-300) transparent; }
+.scroll-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: var(--color-slate-300); border-radius: 999px; }
+
+.dot-grid {
+  background-image: radial-gradient(var(--color-slate-200) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* React Flow polish */
+.react-flow__attribution { display: none; }
+.react-flow__controls { border-radius: 14px; overflow: hidden; box-shadow: var(--shadow-soft); border: 1px solid var(--color-slate-200); }
+.react-flow__controls-button { border-bottom: 1px solid var(--color-slate-100); width: 30px; height: 30px; background: var(--color-surface); color: var(--color-slate-600); fill: var(--color-slate-600); }
+.react-flow__controls-button:hover { background: var(--color-slate-50); }
+.react-flow__minimap { border-radius: 14px; overflow: hidden; border: 1px solid var(--color-slate-200); box-shadow: var(--shadow-soft); background: var(--color-surface); }
+.react-flow__edge-path { stroke: var(--color-slate-400); stroke-width: 1.4; }
+.react-flow { --xy-background-color: transparent; }
+
+/* PS4 bridge — behaviour-adaptive UI (components/adapt) */
+[data-adapt-big] {
+  transform: scale(1.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 0 2px rgb(139 92 246 / 0.35);
+  border-radius: 10px;
+  z-index: 1;
+}
+[data-adapt-big][data-adapt-rel] { position: relative; }
+[data-adapt-big]::after { content: ""; position: absolute; inset: -10px; }
+.adapt-pulse {
+  position: absolute; left: -14px; top: -14px; width: 28px; height: 28px;
+  border-radius: 9999px; border: 3px solid rgb(225 29 72); animation: adapt-pulse 0.9s ease-out both;
+}
+@keyframes adapt-pulse { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.8); opacity: 0; } }
+.adapt-ring { border: 3px solid rgb(139 92 246); box-shadow: 0 0 0 6px rgb(139 92 246 / 0.2); animation: adapt-ring 1s ease-in-out 3; }
+@keyframes adapt-ring { 50% { box-shadow: 0 0 0 12px rgb(139 92 246 / 0.05); } }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

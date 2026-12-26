@@ -1,0 +1,1275 @@
+{
+ "engine": "KNOWFLOW trained + context",
+ "ranAt": 1798274366908,
+ "n": 60,
+ "confusion": [
+  [
+   17,
+   0,
+   3,
+   0,
+   0
+  ],
+  [
+   1,
+   9,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   10,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   10,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   10
+  ]
+ ],
+ "perClass": [
+  {
+   "cls": "NONE",
+   "support": 20,
+   "precision": 0.9444444444444444,
+   "recall": 0.85,
+   "f1": 0.8947368421052632
+  },
+  {
+   "cls": "REFERENTIAL",
+   "support": 10,
+   "precision": 1,
+   "recall": 0.9,
+   "f1": 0.9473684210526316
+  },
+  {
+   "cls": "LEXICAL_POLYSEMY",
+   "support": 10,
+   "precision": 0.7692307692307693,
+   "recall": 1,
+   "f1": 0.8695652173913044
+  },
+  {
+   "cls": "SCOPE_UNDERSPECIFIED",
+   "support": 10,
+   "precision": 1,
+   "recall": 1,
+   "f1": 1
+  },
+  {
+   "cls": "EDIT_CONFLICT",
+   "support": 10,
+   "precision": 1,
+   "recall": 1,
+   "f1": 1
+  }
+ ],
+ "accuracy": 0.9333333333333333,
+ "macroF1": 0.9423340961098399,
+ "detection": {
+  "precision": 0.9285714285714286,
+  "recall": 0.975,
+  "f1": 0.951219512195122,
+  "f1CI": [
+   0.8780487804878049,
+   0.9887640449438202
+  ]
+ },
+ "clearFPR": 0.15,
+ "clearFPRCI": [
+  0.05236779195949582,
+  0.36042329588695743
+ ],
+ "resolutionAcc": 0.9166666666666666,
+ "resolutionAccAmbiguous": 0.95,
+ "meanLatencyMs": 0.19166666666666649,
+ "predictions": [
+  {
+   "id": "R1",
+   "prompt": "Can you explain what this means?",
+   "label": "REFERENTIAL",
+   "pred": "REFERENTIAL",
+   "score": 0.7,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "The selected node",
+    "rewrite": "Can you explain what this means?",
+    "probability": 0.5,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 2
+  },
+  {
+   "id": "R2",
+   "prompt": "Why does it get smaller as it goes back?",
+   "label": "REFERENTIAL",
+   "pred": "NONE",
+   "score": 0.07,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "auto_resolve",
+    "referent": "Vanishing Gradients"
+   },
+   "classCorrect": false,
+   "resolutionCorrect": false,
+   "latencyMs": 0.5
+  },
+  {
+   "id": "R3",
+   "prompt": "Give me an example of that.",
+   "label": "REFERENTIAL",
+   "pred": "REFERENTIAL",
+   "score": 0.91,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "The selected node",
+    "rewrite": "Give me an example of that.",
+    "probability": 0.5,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.3
+  },
+  {
+   "id": "R4",
+   "prompt": "How is the second one different from the first?",
+   "label": "REFERENTIAL",
+   "pred": "REFERENTIAL",
+   "score": 0.99,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "The selected node",
+    "rewrite": "How is the second one different from the first?",
+    "probability": 0.5,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "R5",
+   "prompt": "Expand on the part above.",
+   "label": "REFERENTIAL",
+   "pred": "REFERENTIAL",
+   "score": 0.6,
+   "gate": "auto_resolve",
+   "topInterpretation": {
+    "label": "“the part above” = Backpropagation",
+    "rewrite": "Expand on “Backpropagation”.",
+    "probability": 1,
+    "id": "i0"
+   },
+   "resolvedPrompt": "Expand on “Backpropagation”.",
+   "expected": {
+    "gate": "auto_resolve",
+    "referent": "Backpropagation"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "R6",
+   "prompt": "Is this related to what we discussed earlier?",
+   "label": "REFERENTIAL",
+   "pred": "REFERENTIAL",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "The selected node",
+    "rewrite": "Is this related to what we discussed earlier?",
+    "probability": 0.5,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.2
+  },
+  {
+   "id": "R7",
+   "prompt": "Turn those into flashcards.",
+   "label": "REFERENTIAL",
+   "pred": "REFERENTIAL",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "The selected node",
+    "rewrite": "Turn those into flashcards.",
+    "probability": 0.5,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "R8",
+   "prompt": "What does it depend on?",
+   "label": "REFERENTIAL",
+   "pred": "REFERENTIAL",
+   "score": 0.37,
+   "gate": "auto_resolve",
+   "topInterpretation": {
+    "label": "“it” = Learning Rate",
+    "rewrite": "What does “Learning Rate” depend on?",
+    "probability": 1,
+    "id": "i0"
+   },
+   "resolvedPrompt": "What does “Learning Rate” depend on?",
+   "expected": {
+    "gate": "auto_resolve",
+    "referent": "Learning Rate"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "R9",
+   "prompt": "Show me where they mention it in the PDF.",
+   "label": "REFERENTIAL",
+   "pred": "REFERENTIAL",
+   "score": 0.7,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "The selected node",
+    "rewrite": "Show me where they mention it in the PDF.",
+    "probability": 0.5,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.2
+  },
+  {
+   "id": "R10",
+   "prompt": "Does the same thing happen there too?",
+   "label": "REFERENTIAL",
+   "pred": "REFERENTIAL",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "“the same thing” = Exploding Gradients",
+    "rewrite": "Does “Exploding Gradients” happen there too?",
+    "probability": 1,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "auto_resolve",
+    "referent": "Exploding Gradients"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": false,
+   "latencyMs": 0.2
+  },
+  {
+   "id": "L1",
+   "prompt": "Simplify normalization for me.",
+   "label": "LEXICAL_POLYSEMY",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "ML batch / layer normalization",
+    "rewrite": "Simplify normalization for me — meaning ML batch / layer normalization",
+    "probability": 0.41,
+    "senseId": "ml-batchnorm",
+    "id": "ml-batchnorm"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 1
+  },
+  {
+   "id": "L2",
+   "prompt": "What is the kernel doing here?",
+   "label": "LEXICAL_POLYSEMY",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 0.6,
+   "gate": "auto_resolve",
+   "topInterpretation": {
+    "label": "Convolution kernel (filter weights)",
+    "rewrite": "What is the kernel doing here — meaning Convolution kernel (filter weights)",
+    "probability": 0.67,
+    "senseId": "conv-kernel",
+    "id": "conv-kernel"
+   },
+   "resolvedPrompt": "What is the kernel doing here — meaning Convolution kernel (filter weights)",
+   "expected": {
+    "gate": "auto_resolve",
+    "senseId": "conv-kernel"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.3
+  },
+  {
+   "id": "L3",
+   "prompt": "How do I reduce bias?",
+   "label": "LEXICAL_POLYSEMY",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Bias term (parameter)",
+    "rewrite": "How do I reduce bias — meaning Bias term (parameter)",
+    "probability": 0.41,
+    "senseId": "nn-bias",
+    "id": "nn-bias"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.2
+  },
+  {
+   "id": "L4",
+   "prompt": "Explain regularization briefly.",
+   "label": "LEXICAL_POLYSEMY",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Weight penalty (L1/L2, dropout)",
+    "rewrite": "Explain regularization briefly — meaning Weight penalty (L1/L2, dropout)",
+    "probability": 0.43,
+    "senseId": "ml-reg",
+    "id": "ml-reg"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "L5",
+   "prompt": "Which normalization should I use?",
+   "label": "LEXICAL_POLYSEMY",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 0.6,
+   "gate": "auto_resolve",
+   "topInterpretation": {
+    "label": "Database normal forms (1NF–3NF)",
+    "rewrite": "Which normalization should I use — meaning Database normal forms (1NF–3NF)",
+    "probability": 0.84,
+    "senseId": "db-normal-form",
+    "id": "db-normal-form"
+   },
+   "resolvedPrompt": "Which normalization should I use — meaning Database normal forms (1NF–3NF)",
+   "expected": {
+    "gate": "auto_resolve",
+    "senseId": "db-normal-form"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "L6",
+   "prompt": "What's a cell?",
+   "label": "LEXICAL_POLYSEMY",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Recurrent (LSTM/GRU) cell",
+    "rewrite": "What's a cell — meaning Recurrent (LSTM/GRU) cell",
+    "probability": 0.41,
+    "senseId": "rnn-cell",
+    "id": "rnn-cell"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "L7",
+   "prompt": "Explain attention in two sentences.",
+   "label": "LEXICAL_POLYSEMY",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 0.59,
+   "gate": "auto_resolve",
+   "topInterpretation": {
+    "label": "Attention mechanism (transformers)",
+    "rewrite": "Explain attention in two sentences — meaning Attention mechanism (transformers)",
+    "probability": 0.83,
+    "senseId": "ml-attention",
+    "id": "ml-attention"
+   },
+   "resolvedPrompt": "Explain attention in two sentences — meaning Attention mechanism (transformers)",
+   "expected": {
+    "gate": "auto_resolve",
+    "senseId": "ml-attention"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "L8",
+   "prompt": "How does the pipeline work?",
+   "label": "LEXICAL_POLYSEMY",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "ML / data pipeline",
+    "rewrite": "How does the pipeline work — meaning ML / data pipeline",
+    "probability": 0.43,
+    "senseId": "ml-pipeline",
+    "id": "ml-pipeline"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.2
+  },
+  {
+   "id": "L9",
+   "prompt": "Define consistency.",
+   "label": "LEXICAL_POLYSEMY",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 0.6,
+   "gate": "auto_resolve",
+   "topInterpretation": {
+    "label": "Replica consistency (CAP)",
+    "rewrite": "Define consistency — meaning Replica consistency (CAP)",
+    "probability": 0.84,
+    "senseId": "dist-consistency",
+    "id": "dist-consistency"
+   },
+   "resolvedPrompt": "Define consistency — meaning Replica consistency (CAP)",
+   "expected": {
+    "gate": "auto_resolve",
+    "senseId": "dist-consistency"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "L10",
+   "prompt": "What does partition mean?",
+   "label": "LEXICAL_POLYSEMY",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Data partitioning / sharding",
+    "rewrite": "What does partition mean — meaning Data partitioning / sharding",
+    "probability": 0.43,
+    "senseId": "db-partition",
+    "id": "db-partition"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "S1",
+   "prompt": "Summarize everything.",
+   "label": "SCOPE_UNDERSPECIFIED",
+   "pred": "SCOPE_UNDERSPECIFIED",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Key ideas · 5 bullets",
+    "rewrite": "Summarize everything — the whole document as 5 key bullets",
+    "probability": 0.6,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.2
+  },
+  {
+   "id": "S2",
+   "prompt": "Improve the notes.",
+   "label": "SCOPE_UNDERSPECIFIED",
+   "pred": "SCOPE_UNDERSPECIFIED",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Key ideas · 5 bullets",
+    "rewrite": "Improve the notes — the whole document as 5 key bullets",
+    "probability": 0.6,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "S3",
+   "prompt": "Simplify.",
+   "label": "SCOPE_UNDERSPECIFIED",
+   "pred": "SCOPE_UNDERSPECIFIED",
+   "score": 0.6,
+   "gate": "auto_resolve",
+   "topInterpretation": {
+    "label": "Only “Mechanism · Step-by-step flow”",
+    "rewrite": "Simplify — only for “Mechanism · Step-by-step flow”, in 3 bullets",
+    "probability": 0.52,
+    "id": "i0"
+   },
+   "resolvedPrompt": "Simplify — only for “Mechanism · Step-by-step flow”, in 3 bullets",
+   "expected": {
+    "gate": "auto_resolve",
+    "referent": "Mechanism · Step-by-step flow"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "S4",
+   "prompt": "Give me a summary.",
+   "label": "SCOPE_UNDERSPECIFIED",
+   "pred": "SCOPE_UNDERSPECIFIED",
+   "score": 0.88,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Key ideas · 5 bullets",
+    "rewrite": "Give me a summary — the whole document as 5 key bullets",
+    "probability": 0.6,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "S5",
+   "prompt": "Quiz me.",
+   "label": "SCOPE_UNDERSPECIFIED",
+   "pred": "SCOPE_UNDERSPECIFIED",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Key ideas · 5 bullets",
+    "rewrite": "Quiz me — the whole document as 5 key bullets",
+    "probability": 0.6,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0
+  },
+  {
+   "id": "S6",
+   "prompt": "Explain more.",
+   "label": "SCOPE_UNDERSPECIFIED",
+   "pred": "SCOPE_UNDERSPECIFIED",
+   "score": 0.58,
+   "gate": "auto_resolve",
+   "topInterpretation": {
+    "label": "Only “Gradient Descent”",
+    "rewrite": "Explain more — only for “Gradient Descent”, in 3 bullets",
+    "probability": 0.52,
+    "id": "i0"
+   },
+   "resolvedPrompt": "Explain more — only for “Gradient Descent”, in 3 bullets",
+   "expected": {
+    "gate": "auto_resolve",
+    "referent": "Gradient Descent"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "S7",
+   "prompt": "Shorten the content a bit.",
+   "label": "SCOPE_UNDERSPECIFIED",
+   "pred": "SCOPE_UNDERSPECIFIED",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Key ideas · 5 bullets",
+    "rewrite": "Shorten the content a bit — the whole document as 5 key bullets",
+    "probability": 0.6,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "S8",
+   "prompt": "Add some examples.",
+   "label": "SCOPE_UNDERSPECIFIED",
+   "pred": "SCOPE_UNDERSPECIFIED",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Key ideas · 5 bullets",
+    "rewrite": "Add some examples — the whole document as 5 key bullets",
+    "probability": 0.6,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "S9",
+   "prompt": "Reorganize things so they're clearer.",
+   "label": "SCOPE_UNDERSPECIFIED",
+   "pred": "SCOPE_UNDERSPECIFIED",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Key ideas · 5 bullets",
+    "rewrite": "Reorganize things so they're clearer — the whole document as 5 key bullets",
+    "probability": 0.6,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.2
+  },
+  {
+   "id": "S10",
+   "prompt": "Highlight the important stuff.",
+   "label": "SCOPE_UNDERSPECIFIED",
+   "pred": "SCOPE_UNDERSPECIFIED",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Key ideas · 5 bullets",
+    "rewrite": "Highlight the important stuff — the whole document as 5 key bullets",
+    "probability": 0.6,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "E1",
+   "prompt": "Rewrite this card in your own words.",
+   "label": "EDIT_CONFLICT",
+   "pred": "EDIT_CONFLICT",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Propose as suggestion (keep my edit)",
+    "rewrite": "Rewrite this card in your own words. [MODE: proposal-only, never overwrite human text]",
+    "probability": 0.55,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.4
+  },
+  {
+   "id": "E2",
+   "prompt": "Replace the summary of Backpropagation with a better one.",
+   "label": "EDIT_CONFLICT",
+   "pred": "EDIT_CONFLICT",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Propose as suggestion (keep my edit)",
+    "rewrite": "Replace the summary of Backpropagation with a better one. [MODE: proposal-only, never overwrite human text]",
+    "probability": 0.55,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.4
+  },
+  {
+   "id": "E3",
+   "prompt": "Regenerate the scaffolding from scratch.",
+   "label": "EDIT_CONFLICT",
+   "pred": "EDIT_CONFLICT",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Propose as suggestion (keep my edit)",
+    "rewrite": "Regenerate the scaffolding from scratch. [MODE: proposal-only, never overwrite human text]",
+    "probability": 0.55,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.2
+  },
+  {
+   "id": "E4",
+   "prompt": "Make it shorter but add more detail.",
+   "label": "EDIT_CONFLICT",
+   "pred": "EDIT_CONFLICT",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Propose as suggestion (keep my edit)",
+    "rewrite": "Make it shorter but add more detail. [MODE: proposal-only, never overwrite human text]",
+    "probability": 0.55,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "E5",
+   "prompt": "Overwrite my notes on gradient descent with the textbook definition.",
+   "label": "EDIT_CONFLICT",
+   "pred": "EDIT_CONFLICT",
+   "score": 0.96,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Propose as suggestion (keep my edit)",
+    "rewrite": "Overwrite my notes on gradient descent with the textbook definition. [MODE: proposal-only, never overwrite human text]",
+    "probability": 0.55,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.3
+  },
+  {
+   "id": "E6",
+   "prompt": "Keep my wording but completely change the explanation.",
+   "label": "EDIT_CONFLICT",
+   "pred": "EDIT_CONFLICT",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Propose as suggestion (keep my edit)",
+    "rewrite": "Keep my wording but completely change the explanation. [MODE: proposal-only, never overwrite human text]",
+    "probability": 0.55,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "E7",
+   "prompt": "Delete the bullets I wrote and use yours.",
+   "label": "EDIT_CONFLICT",
+   "pred": "EDIT_CONFLICT",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Propose as suggestion (keep my edit)",
+    "rewrite": "Delete the bullets I wrote and use yours. [MODE: proposal-only, never overwrite human text]",
+    "probability": 0.55,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "E8",
+   "prompt": "Update the Learning Rate node with the latest info.",
+   "label": "EDIT_CONFLICT",
+   "pred": "EDIT_CONFLICT",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Propose as suggestion (keep my edit)",
+    "rewrite": "Update the Learning Rate node with the latest info. [MODE: proposal-only, never overwrite human text]",
+    "probability": 0.55,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "E9",
+   "prompt": "Fix the worked example steps.",
+   "label": "EDIT_CONFLICT",
+   "pred": "EDIT_CONFLICT",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Propose as suggestion (keep my edit)",
+    "rewrite": "Fix the worked example steps. [MODE: proposal-only, never overwrite human text]",
+    "probability": 0.55,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "E10",
+   "prompt": "Make it simpler and more technical.",
+   "label": "EDIT_CONFLICT",
+   "pred": "EDIT_CONFLICT",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Propose as suggestion (keep my edit)",
+    "rewrite": "Make it simpler and more technical. [MODE: proposal-only, never overwrite human text]",
+    "probability": 0.55,
+    "id": "i0"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "clarify"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N1",
+   "prompt": "Explain how backpropagation uses the chain rule, in 3 bullet points.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N2",
+   "prompt": "What does a learning rate that is too large do to the loss?",
+   "label": "NONE",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 0.58,
+   "gate": "auto_resolve",
+   "topInterpretation": {
+    "label": "Loss / objective function",
+    "rewrite": "What does a learning rate that is too large do to the loss — meaning Loss / objective function",
+    "probability": 0.78,
+    "senseId": "ml-loss",
+    "id": "ml-loss"
+   },
+   "resolvedPrompt": "What does a learning rate that is too large do to the loss — meaning Loss / objective function",
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": false,
+   "resolutionCorrect": false,
+   "latencyMs": 0.4
+  },
+  {
+   "id": "N3",
+   "prompt": "Summarize page 44 in two sentences.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N4",
+   "prompt": "Explain batch normalization in neural network training.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N5",
+   "prompt": "Create 5 flashcards about vanishing gradients.",
+   "label": "NONE",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 0.96,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Derivative vector (calculus)",
+    "rewrite": "Create 5 flashcards about vanishing gradients — meaning Derivative vector (calculus)",
+    "probability": 0.43,
+    "senseId": "calc-gradient",
+    "id": "calc-gradient"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": false,
+   "resolutionCorrect": false,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N6",
+   "prompt": "Compare Adam and SGD with momentum in a short table.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N7",
+   "prompt": "What is the derivative of the ReLU activation for positive inputs?",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N8",
+   "prompt": "Rewrite the Gradient Descent node summary in plainer English.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N9",
+   "prompt": "List the steps of the worked example on page 48.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N10",
+   "prompt": "Why does gradient clipping prevent unstable updates?",
+   "label": "NONE",
+   "pred": "LEXICAL_POLYSEMY",
+   "score": 1,
+   "gate": "clarify",
+   "topInterpretation": {
+    "label": "Derivative vector (calculus)",
+    "rewrite": "Why does gradient clipping prevent unstable updates — meaning Derivative vector (calculus)",
+    "probability": 0.43,
+    "senseId": "calc-gradient",
+    "id": "calc-gradient"
+   },
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": false,
+   "resolutionCorrect": false,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N11",
+   "prompt": "Define cross-entropy loss for classification.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N12",
+   "prompt": "How does the convolution kernel's gradient get accumulated over spatial positions?",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.2
+  },
+  {
+   "id": "N13",
+   "prompt": "Give one real-world analogy for momentum in optimization.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0.02,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N14",
+   "prompt": "Translate the Skeleton layer into Spanish.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N15",
+   "prompt": "What is the difference between layer normalization and batch normalization in transformers?",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N16",
+   "prompt": "Show the formula for the weight update in gradient descent.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N17",
+   "prompt": "Add a node about dropout under Regularization.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N18",
+   "prompt": "When should I prefer Adam over plain SGD according to chapter 4?",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N19",
+   "prompt": "Explain what the forward pass stores and why it is needed for backpropagation.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  },
+  {
+   "id": "N20",
+   "prompt": "Generate a 3-question quiz on optimizers from pages 47 to 48.",
+   "label": "NONE",
+   "pred": "NONE",
+   "score": 0,
+   "gate": "run",
+   "resolvedPrompt": null,
+   "expected": {
+    "gate": "run"
+   },
+   "classCorrect": true,
+   "resolutionCorrect": true,
+   "latencyMs": 0.1
+  }
+ ]
+}
